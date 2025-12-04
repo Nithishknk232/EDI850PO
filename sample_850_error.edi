@@ -1,13 +1,13 @@
 ISA*00*          *00*          *ZZ*SENDERID      *ZZ*RECEIVERID    *250101*1200*U*00401*000000123*0*T*:~
 GS*PO*SENDER*RECEIVER*20250101*1200*123*X*004010~
 ST*850*0001~
-BEG*00**123456789**20250101~
+BEG*00**123456789**20250101~ BEG02 missing – required PO type code
 REF*DP*002~
-PER*BD*JOHN DOE*TE*5551234567~
+PER*BD*JOHN DOE*TE*5551234567~ Missing PID loop (description required by many TP specs)
 PO1*1*10*EA*12.50*PE*IN*12345AB~
 PO1*2*5*EA*8.00*PE*IN*99887XY~
 PID*F****Second Item Description~
-CTT*2~
+CTT*2~ Should be “3” because PO1 has 2 lines but system expects PID as line → mismatch
 SE*8*0001~
 GE*1*123~
 IEA*1*000000123~
